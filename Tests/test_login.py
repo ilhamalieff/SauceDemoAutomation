@@ -6,8 +6,7 @@ from Utilities.test_data import LOGIN_NEGATIVE,LOGIN_POSITIVE
 @pytest.mark.parametrize("case",LOGIN_POSITIVE,ids=[case["id"] for case in LOGIN_POSITIVE])
 def test_valid_login(case,login_page,driver):
     login_page.login(case["username"],case["password"])
-    wait = WebDriverWait(driver,10)
-    wait.until(EC.url_contains("inventory"))
+    login_page.wait_for_url("inventory")
     assert "inventory" in driver.current_url
 
 
@@ -18,6 +17,8 @@ def test_negative_login(login_page,case):
 
 def test_password_is_masked(login_page):
     assert login_page.get_password_type() == "password"
+
+
 
 
 

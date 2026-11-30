@@ -4,19 +4,6 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 
-
-driver.implicitly_wait(4)
-
-driver.maximize_window()
-
-driver.get("https://www.saucedemo.com/")
-
-driver.find_element(By.ID, "user-name").send_keys("standard_user")
-
-driver.find_element(By.CSS_SELECTOR, "#password").send_keys("secret_sauce")
-
-driver.find_element(By.XPATH,"//input[@type='submit']").click()
-
 products = driver.find_elements(By.XPATH,"//div[@class='inventory_list']/div")
 
 actualProductNames = ["Sauce Labs Backpack", "Sauce Labs Bike Light","Sauce Labs Bolt T-Shirt"]

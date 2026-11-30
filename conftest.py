@@ -3,6 +3,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.edge.options import Options as EdgeOptions
 from Pages.login import LoginPage
+from Utilities.test_data import LOGIN_POSITIVE
+from Pages.inventory import InventoryPage
 
 
 def pytest_addoption(parser):
@@ -50,4 +52,13 @@ def login_page(driver):
     page.open()
 
     return page
+
+@pytest.fixture
+def inventory_page(login_page,driver):
+    login_page.login(LOGIN_POSITIVE[0]["username"],LOGIN_POSITIVE[0]["password"])
+    login_page.wait_for_url("inventory")
+    page = InventoryPage(driver)
+    page.get_title()
+    return page
+
 
