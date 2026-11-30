@@ -1,0 +1,32 @@
+{
+  "login_positive": [
+    {
+      "id": "TC001",
+      "username": "standard_user",
+      "password": "secret_sauce"
+    }
+  ],
+  "login_negative": [
+    {
+      "id": "TC002",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expected_error": "Epic sadface: Username and password do not match any user in this service"
+    },{
+      "id": "TC003",
+      "username": "wrong_username",
+      "password": "secret_sauce",
+      "expected_error": "Epic sadface: Username and password do not match any user in this service"
+    },{
+      "id": "TC004",
+      "username": "",
+      "password": "secret_sauce",
+      "expected_error": "Epic sadface: Username is required"
+    },{
+      "id": "TC005",
+      "username": "standard_user",
+      "password": "",
+      "expected_error": "Epic sadface: Password is required"
+    }
+  ]
+}
