@@ -3,7 +3,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from Utilities.test_data import LOGIN_NEGATIVE,LOGIN_POSITIVE
 
-@pytest.mark.parametrize("case",LOGIN_POSITIVE,ids=[case["id"] for case in LOGIN_POSITIVE])
+@pytest.mark.parametrize("case",LOGIN_POSITIVE, ids=[case["id"] for case in LOGIN_POSITIVE])
 def test_valid_login(case,login_page,driver):
     login_page.login(case["username"],case["password"])
     login_page.wait_for_url("inventory")
