@@ -1,0 +1,39 @@
+from Pages.cart import CartPage
+from Pages.checkout import CheckoutPage
+from Pages.confirmation import ConfirmationPage
+from Pages.inventory import InventoryPage
+from Pages.overview import OverviewPage
+from Utilities.checkout_data import CHECKOUT_POSITIVE
+from Utilities.products_data import PRODUCTS
+from Utilities.test_data import LOGIN_POSITIVE
+
+
+def test_e2e_purchase_one_product(login_page, driver):
+    user = LOGIN_POSITIVE[0]
+    customer = CHECKOUT_POSITIVE[0]
+    product_name = PRODUCTS[0]["name"]
+
+    login_page.login(user["username"], user["password"])
+    login_page.wait_for_url("inventory")
+
+    inventory_page = InventoryPage(driver)
+    inventory_page.add_to_cart(product_name)
+    inventory_page.open_cart()
+
+    cart_page = CartPage(driver)
+    cart_page.wait_until_loaded()
+    cart_page.checkout()
+    cart_page.wait_for_url("checkout-step-one")
+
+    checkout_page = CheckoutPage(driver)
+    checkout_page.checkout(customer["name"], customer["last-name"], customer["postal-code"])
+
+    overview_page = OverviewPage(driver)
+    overview_page.wait_until_loaded()
+    assert overview_page.get_product_names() == [product_name]
+    overview_page.finish()
+    overview_page.wait_for_url("checkout-complete")
+
+    confirmation_page = ConfirmationPage(driver)
+    confirmation_page.wait_until_loaded()
+    assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
