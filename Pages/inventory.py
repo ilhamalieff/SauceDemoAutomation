@@ -10,6 +10,9 @@ class InventoryPage(BasePage):
     product_names = (By.CSS_SELECTOR,"[data-test='inventory-item-name']")
     product_prices = (By.CSS_SELECTOR,"[data-test='inventory-item-price']")
     sort_dropdown = (By.CSS_SELECTOR,"[data-test='product-sort-container']")
+    cart_badge = (By.CSS_SELECTOR,"[data-test='shopping-cart-badge']")
+
+
 
     def get_title(self):
         return self.find(self.title).text
@@ -48,6 +51,15 @@ class InventoryPage(BasePage):
             number_prices.append(float(clean_price))
 
         return number_prices
+
+    def add_to_cart(self,product_name):
+        lower_product_name = product_name.lower()
+        replaced_product_name=lower_product_name.replace(" ","-")
+        add_to_cart_button = (By.ID, "add-to-cart-" + replaced_product_name)
+        self.click(add_to_cart_button)
+
+    def get_cart_count(self):
+        return int(self.find(self.cart_badge).text)
 
 
 
