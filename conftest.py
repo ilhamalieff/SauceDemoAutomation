@@ -10,7 +10,7 @@ from Pages.cart import CartPage
 from Pages.checkout import CheckoutPage
 from Utilities.checkout_data import CHECKOUT_POSITIVE
 from Pages.overview import OverviewPage
-
+from Pages.confirmation import ConfirmationPage
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -84,6 +84,12 @@ def overview_page(checkout_page,driver):
     page.wait_until_loaded()
     return page
 
-
+@pytest.fixture
+def confirmation_page(overview_page,driver):
+    overview_page.finish()
+    overview_page.wait_for_url("checkout-complete")
+    page = ConfirmationPage(driver)
+    page.wait_until_loaded()
+    return page
 
 
