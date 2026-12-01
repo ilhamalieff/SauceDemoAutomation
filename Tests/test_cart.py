@@ -40,3 +40,13 @@ def test_remove_product_from_cart(inventory_page,driver):
     cart_page.wait_until_loaded()
     cart_page.remove_from_cart(PRODUCTS[0]["name"])
     assert cart_page.get_product_names() == [PRODUCTS[1]["name"]]
+
+############## Add continue shopping test TC022 #######################
+def test_continue_shopping(inventory_page,driver):
+    inventory_page.add_to_cart(PRODUCTS[1]["name"])
+    inventory_page.open_cart()
+    cart_page = CartPage(driver)
+    cart_page.continue_shopping()
+    inventory_page.wait_for_url("inventory")
+    assert inventory_page.get_title() == "Products"
+

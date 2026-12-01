@@ -4,6 +4,7 @@ from Pages.base_page import BasePage
 class CartPage(BasePage):
     product_names = (By.CSS_SELECTOR,"[data-test='inventory-item-name']")
     checkout_button = (By.ID,"checkout")
+    continue_shopping_button = (By.ID,"continue-shopping")
 
     def wait_until_loaded(self):
         self.find(self.checkout_button)
@@ -20,3 +21,6 @@ class CartPage(BasePage):
         id_part = self.to_id_part(product_name)
         remove_to_cart_button = (By.ID, "remove-" + id_part)
         self.click(remove_to_cart_button)
+
+    def continue_shopping(self):
+        self.click(self.continue_shopping_button)
