@@ -79,7 +79,7 @@ def test_e2e_purchase_multiple_products(login_page,driver):
 
 ########################## Add E2E-003 remove product before checkout test #########################
 
-def test_remove_product_before_checkout(login_page,driver):
+def test_e2e_remove_product_before_checkout(login_page,driver):
     user = LOGIN_POSITIVE[0]
     customer = CHECKOUT_POSITIVE[0]
     products = PRODUCTS[:3]
@@ -120,7 +120,40 @@ def test_remove_product_before_checkout(login_page,driver):
     confirmation_page.wait_until_loaded()
     assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
 
+####################### Add E2E-004 negative checkout validation test #########################
 
+def test_e2e_negative_checkout(login_page,driver):
+    user = LOGIN_POSITIVE[0]
+    customer = CHECKOUT_POSITIVE[0]
+    product_name = PRODUCTS[0]["name"]
+
+    login_page.login(user["username"], user["password"])
+    login_page.wait_for_url("inventory")
+
+    inventory_page = InventoryPage(driver)
+    inventory_page.add_to_cart(product_name)
+    inventory_page.open_cart()
+
+    cart_page = CartPage(driver)
+    cart_page.wait_until_loaded()
+    cart_page.checkout()
+    cart_page.wait_for_url("checkout-step-one")
+
+    checkout_page = CheckoutPage(driver)
+    checkout_page.checkout("","","")
+    assert "checkout-step-one" in driver.current_url
+    assert checkout_page.get_error_message() == "Error: First Name is required"
+    checkout_page.checkout(customer["name"], customer["last-name"], customer["postal-code"])
+
+    overview_page = OverviewPage(driver)
+    overview_page.wait_until_loaded()
+
+    overview_page.finish()
+    overview_page.wait_for_url("checkout-complete")
+
+    confirmation_page = ConfirmationPage(driver)
+    confirmation_page.wait_until_loaded()
+    assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
 
 
 
