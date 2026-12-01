@@ -15,3 +15,6 @@ class ProductPage(BasePage):
     def wait_until_loaded(self):
         self.find(self.back_to_product)
 
+    def return_the_previous_page(self):
+        self.click(self.back_to_product)
+

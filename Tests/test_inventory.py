@@ -23,3 +23,12 @@ def test_verify_product_details(product,driver,inventory_page):
     product_page.wait_until_loaded()
     assert product_page.get_product_name() == product["name"]
     assert product_page.get_product_price() == product["price"]
+
+#Add TC012 back navigation test
+def test_verify_previous_page_loaded(inventory_page,driver):
+    inventory_page.open_product(PRODUCTS[0]["name"])
+    product_page = ProductPage(driver)
+    product_page.wait_until_loaded()
+    product_page.return_the_previous_page()
+    assert inventory_page.get_title() == "Products"
+
