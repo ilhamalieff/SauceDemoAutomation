@@ -29,6 +29,10 @@ class InventoryPage(BasePage):
 
         return browserProductPrices
 
+    def open_product(self,product_name):
+        locator = (By.LINK_TEXT,product_name)
+        self.click(locator)
+
 
 
 
