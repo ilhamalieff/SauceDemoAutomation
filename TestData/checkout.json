@@ -1,0 +1,31 @@
+{
+  "checkout_positive": [
+    {
+      "id" : "TC-024",
+      "name": "Ilham",
+      "last-name": "Aliyev",
+      "postal-code": "80-769"
+    }
+  ],
+  "checkout_negative": [
+    {
+      "id": "TC-025",
+      "name": "",
+      "last-name": "Aliyev",
+      "postal-code": "80-769",
+      "expected_error": "Error: First Name is required"
+    },{
+      "id": "TC-026",
+      "name": "Ilham",
+      "last-name": "",
+      "postal-code": "80-769",
+      "expected_error": "Error: Last Name is required"
+    },{
+      "id": "TC-027",
+      "name": "Ilham",
+      "last-name": "Aliyev",
+      "postal-code": "",
+      "expected_error": "Error: Postal Code is required"
+    }
+  ]
+}

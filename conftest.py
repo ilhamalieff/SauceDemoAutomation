@@ -5,6 +5,9 @@ from selenium.webdriver.edge.options import Options as EdgeOptions
 from Pages.login import LoginPage
 from Utilities.test_data import LOGIN_POSITIVE
 from Pages.inventory import InventoryPage
+from Utilities.products_data import PRODUCTS
+from Pages.cart import CartPage
+from Pages.checkout import CheckoutPage
 
 
 def pytest_addoption(parser):
@@ -61,5 +64,16 @@ def inventory_page(login_page,driver):
     page = InventoryPage(driver)
     page.get_title()
     return page
+
+@pytest.fixture
+def checkout_page(inventory_page,driver):
+    inventory_page.add_to_cart(PRODUCTS[0]["name"])
+    inventory_page.open_cart()
+    cart_page = CartPage(driver)
+    cart_page.wait_until_loaded()
+    cart_page.checkout()
+    cart_page.wait_for_url("checkout-step-one")
+    return CheckoutPage(driver)
+
 
 

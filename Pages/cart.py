@@ -24,3 +24,6 @@ class CartPage(BasePage):
 
     def continue_shopping(self):
         self.click(self.continue_shopping_button)
+
+    def checkout(self):
+        self.click(self.checkout_button)
