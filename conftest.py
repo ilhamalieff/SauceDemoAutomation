@@ -11,6 +11,34 @@ from Pages.checkout import CheckoutPage
 from Utilities.checkout_data import CHECKOUT_POSITIVE
 from Pages.overview import OverviewPage
 from Pages.confirmation import ConfirmationPage
+import logging
+from datetime import datetime
+from pathlib import Path
+from pytest_html import extras
+
+SCREENSHOTS_DIR = Path(__file__).parent / "Screenshots"
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when != "call" or not report.failed:
+        return
+
+    driver = item.funcargs.get("driver")
+    if driver is None:
+        return
+
+    SCREENSHOTS_DIR.mkdir(exist_ok=True)
+    file_name = f"{item.name}_{datetime.now():%Y%m%d_%H%M%S}.png"
+    driver.save_screenshot(str(SCREENSHOTS_DIR / file_name))
+    logging.getLogger(__name__).error("Screenshot saved: %s", file_name)
+
+    report.extras = getattr(report, "extras", []) + [
+        extras.image(driver.get_screenshot_as_base64())
+    ]
 
 def pytest_addoption(parser):
     parser.addoption(
