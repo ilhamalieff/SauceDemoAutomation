@@ -28,6 +28,7 @@ def apply_common_options(options):
     options.add_argument("--ignore-certificate-errors")
     options.add_argument("--start-maximized")
     options.add_argument("--disable-notifications")
+    options.add_argument("--headless")
     return options
 
 

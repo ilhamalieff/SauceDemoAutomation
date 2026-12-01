@@ -32,3 +32,26 @@ def test_verify_previous_page_loaded(inventory_page,driver):
     product_page.return_the_previous_page()
     assert inventory_page.get_title() == "Products"
 
+#Add sorting tests TC013-TC016
+
+@pytest.mark.parametrize(
+    "option, reverse",
+    [("Name (A to Z)", False), ("Name (Z to A)", True)],
+    ids=["A-Z", "Z-A"],
+)
+def test_sort_by_names(inventory_page, option, reverse):
+    inventory_page.sort_by(option)
+    actual_names = inventory_page.get_product_names()
+    assert actual_names == sorted(actual_names, reverse=reverse)
+
+
+
+@pytest.mark.parametrize(
+    "option, reverse",
+    [("Price (low to high)", False), ("Price (high to low)", True)],
+    ids=["low to high", "high to low"],
+)
+def test_sort_by_prices(inventory_page, option, reverse):
+    inventory_page.sort_by(option)
+    actual_prices = inventory_page.get_product_prices_as_numbers()
+    assert actual_prices == sorted(actual_prices, reverse=reverse)
