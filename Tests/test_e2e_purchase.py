@@ -6,6 +6,7 @@ from Pages.overview import OverviewPage
 from Utilities.checkout_data import CHECKOUT_POSITIVE
 from Utilities.products_data import PRODUCTS
 from Utilities.test_data import LOGIN_POSITIVE
+from Utilities.config import INVENTORY_URL
 
 
 def test_e2e_purchase_one_product(login_page, driver):
@@ -155,7 +156,26 @@ def test_e2e_negative_checkout(login_page,driver):
     confirmation_page.wait_until_loaded()
     assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
 
+####################### Add E2E-005 logout and session validation test #########################
 
+def test_e2e_logout_and_session_validation(login_page,driver):
+    user = LOGIN_POSITIVE[0]
+
+    login_page.login(user["username"],user["password"])
+    login_page.wait_for_url("inventory")
+
+    inventory_page = InventoryPage(driver)
+    assert inventory_page.get_title() == "Products"
+    inventory_page.logout()
+
+    login_page.wait_until_loaded()
+    assert "inventory" not in driver.current_url
+
+    driver.get(INVENTORY_URL)
+    assert "inventory" not in driver.current_url
+
+    login_page.wait_until_loaded()
+    assert "You can only access '/inventory.html' when you are logged in" in login_page.get_error_message()
 
 
 
