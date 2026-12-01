@@ -1,6 +1,8 @@
 from selenium.webdriver.common.by import By
-
+from selenium.webdriver.support.wait import WebDriverWait
 from Pages.base_page import BasePage
+from Utilities.config import TIMEOUT
+from selenium.webdriver.support import expected_conditions as EC
 class CartPage(BasePage):
     product_names = (By.CSS_SELECTOR,"[data-test='inventory-item-name']")
     checkout_button = (By.ID,"checkout")
@@ -27,3 +29,10 @@ class CartPage(BasePage):
 
     def checkout(self):
         self.click(self.checkout_button)
+
+    def remove_product(self, product_name):
+        locator = (By.ID, f"remove-{self.to_id_part(product_name)}")
+        self.click(locator)
+        WebDriverWait(self.driver, TIMEOUT).until(
+            EC.invisibility_of_element_located(locator)
+        )

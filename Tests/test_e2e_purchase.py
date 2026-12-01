@@ -77,6 +77,49 @@ def test_e2e_purchase_multiple_products(login_page,driver):
     confirmation_page.wait_until_loaded()
     assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
 
+########################## Add E2E-003 remove product before checkout test #########################
+
+def test_remove_product_before_checkout(login_page,driver):
+    user = LOGIN_POSITIVE[0]
+    customer = CHECKOUT_POSITIVE[0]
+    products = PRODUCTS[:3]
+    removed_product = products[0]
+    remaining_products = products[1:]
+    remaining_names = [product["name"] for product in remaining_products]
+    expected_subtotal = round(
+        sum(float(product["price"].replace("$", "")) for product in remaining_products), 2
+    )
+
+    login_page.login(user["username"], user["password"])
+    login_page.wait_for_url("inventory")
+
+    inventory_page = InventoryPage(driver)
+    for product in products:
+        inventory_page.add_to_cart(product["name"])
+    assert inventory_page.get_cart_count() == 3
+    inventory_page.open_cart()
+
+    cart_page = CartPage(driver)
+    cart_page.wait_until_loaded()
+    cart_page.remove_product(removed_product["name"])
+    assert cart_page.get_product_names() == remaining_names
+    cart_page.checkout()
+    cart_page.wait_for_url("checkout-step-one")
+
+    checkout_page = CheckoutPage(driver)
+    checkout_page.checkout(customer["name"], customer["last-name"], customer["postal-code"])
+
+    overview_page = OverviewPage(driver)
+    overview_page.wait_until_loaded()
+    assert overview_page.get_product_names() == remaining_names
+    assert overview_page.get_subtotal() == expected_subtotal
+    overview_page.finish()
+    overview_page.wait_for_url("checkout-complete")
+
+    confirmation_page = ConfirmationPage(driver)
+    confirmation_page.wait_until_loaded()
+    assert confirmation_page.get_confirmation_message() == "Thank you for your order!"
+
 
 
 
