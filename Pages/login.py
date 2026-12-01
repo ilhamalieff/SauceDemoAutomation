@@ -30,6 +30,9 @@ class LoginPage(BasePage) :
 
          return element.get_attribute("type")
 
+    def wait_until_loaded(self):
+        self.find(self.submit_button)
+
 
 
 

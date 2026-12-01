@@ -92,4 +92,10 @@ def confirmation_page(overview_page,driver):
     page.wait_until_loaded()
     return page
 
+@pytest.fixture
+def logged_out(inventory_page,driver):
+    inventory_page.logout()
+    page = LoginPage(driver)
+    page.wait_until_loaded()
+    return page
 

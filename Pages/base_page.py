@@ -1,9 +1,14 @@
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from Utilities.config import TIMEOUT
 from selenium.webdriver.support import expected_conditions as EC
 
 
 class BasePage:
+
+    menu_button = (By.ID,"react-burger-menu-btn")
+    logout_link = (By.CSS_SELECTOR,"[data-test='logout-sidebar-link']")
+
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(driver, TIMEOUT)
@@ -36,6 +41,9 @@ class BasePage:
         amount = float(parts[1])
         return amount
 
+    def logout(self):
+        self.click(self.menu_button)
+        self.click(self.logout_link)
 
 
 
