@@ -25,6 +25,11 @@ class BasePage:
     def wait_for_url(self,part):
         self.wait.until(EC.url_contains(part))
 
+    def to_id_part(self,name):
+        lower_product_name = name.lower()
+        replaced_product_name = lower_product_name.replace(" ", "-")
+        return replaced_product_name
+
 
 
 

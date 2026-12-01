@@ -62,10 +62,9 @@ class InventoryPage(BasePage):
     def get_cart_count(self):
         return int(self.find(self.cart_badge).text)
 
-    def remove_from_cart(self,product_name):
-        lower_product_name = product_name.lower()
-        replaced_product_name = lower_product_name.replace(" ", "-")
-        remove_to_cart_button = (By.ID, "remove-" + replaced_product_name)
+    def remove_from_badge(self, product_name):
+        id_part = self.to_id_part(product_name)
+        remove_to_cart_button = (By.ID, "remove-" + id_part)
         self.click(remove_to_cart_button)
 
     def open_cart(self):

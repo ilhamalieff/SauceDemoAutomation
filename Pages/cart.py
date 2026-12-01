@@ -15,3 +15,8 @@ class CartPage(BasePage):
             browser_product_names.append(product_name.text)
 
         return browser_product_names
+
+    def remove_from_cart(self,product_name):
+        id_part = self.to_id_part(product_name)
+        remove_to_cart_button = (By.ID, "remove-" + id_part)
+        self.click(remove_to_cart_button)
