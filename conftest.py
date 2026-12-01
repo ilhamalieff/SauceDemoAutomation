@@ -8,6 +8,8 @@ from Pages.inventory import InventoryPage
 from Utilities.products_data import PRODUCTS
 from Pages.cart import CartPage
 from Pages.checkout import CheckoutPage
+from Utilities.checkout_data import CHECKOUT_POSITIVE
+from Pages.overview import OverviewPage
 
 
 def pytest_addoption(parser):
@@ -74,6 +76,14 @@ def checkout_page(inventory_page,driver):
     cart_page.checkout()
     cart_page.wait_for_url("checkout-step-one")
     return CheckoutPage(driver)
+
+@pytest.fixture
+def overview_page(checkout_page,driver):
+    checkout_page.checkout(CHECKOUT_POSITIVE[0]["name"],CHECKOUT_POSITIVE[0]["last-name"],CHECKOUT_POSITIVE[0]["postal-code"])
+    page = OverviewPage(driver)
+    page.wait_until_loaded()
+    return page
+
 
 
 

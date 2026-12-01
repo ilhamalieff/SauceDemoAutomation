@@ -30,7 +30,11 @@ class BasePage:
         replaced_product_name = lower_product_name.replace(" ", "-")
         return replaced_product_name
 
-
+    def to_float_part(self, element):
+        text = element.text
+        parts = text.split("$")
+        amount = float(parts[1])
+        return amount
 
 
 
