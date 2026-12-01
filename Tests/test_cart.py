@@ -1,5 +1,5 @@
 from Utilities.products_data import PRODUCTS
-
+from Pages.cart import CartPage
 ### Add cart tests TC017-TC018
 def test_checking_badge_count(inventory_page):
     inventory_page.add_to_cart(PRODUCTS[0]["name"])
@@ -18,3 +18,14 @@ def test_remove_product_from_inventory(inventory_page):
     inventory_page.add_to_cart(PRODUCTS[1]["name"])
     inventory_page.remove_from_cart(PRODUCTS[0]["name"])
     assert inventory_page.get_cart_count() == 1
+
+
+############## Add CartPage and TC020 cart contents test #######################
+def test_product_names_in_shopping_cart(inventory_page,driver):
+    elements = [PRODUCTS[0]["name"],PRODUCTS[1]["name"]]
+    for product_name in elements:
+        inventory_page.add_to_cart(product_name)
+    inventory_page.open_cart()
+    cart_page = CartPage(driver)
+    cart_page.wait_until_loaded()
+    assert cart_page.get_product_names() == elements

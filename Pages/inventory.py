@@ -11,6 +11,7 @@ class InventoryPage(BasePage):
     product_prices = (By.CSS_SELECTOR,"[data-test='inventory-item-price']")
     sort_dropdown = (By.CSS_SELECTOR,"[data-test='product-sort-container']")
     cart_badge = (By.CSS_SELECTOR,"[data-test='shopping-cart-badge']")
+    cart_button = (By.CSS_SELECTOR,"[data-test='shopping-cart-link']")
 
 
 
@@ -67,7 +68,8 @@ class InventoryPage(BasePage):
         remove_to_cart_button = (By.ID, "remove-" + replaced_product_name)
         self.click(remove_to_cart_button)
 
-
+    def open_cart(self):
+        self.click(self.cart_button)
 
 
 
